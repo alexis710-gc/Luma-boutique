@@ -7,7 +7,8 @@ const hasSupabaseCredentials = /^https:\/\//.test(supabaseUrl)
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-15',
-  app: { head: { link: [
+  app: { pageTransition: { name: 'page', mode: 'out-in' }, head: { link: [
+    { rel: 'icon', type: 'image/png', href: '/images/logo-icono.png' },
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
     { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap' },

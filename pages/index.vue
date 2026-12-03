@@ -7,8 +7,31 @@ const homeProducts = computed(() => featured.value.length ? featured.value.slice
 const heroImage = '/images/hero-modelo.webp'
 const heroImageLoaded = ref(false)
 const heroImageFailed = ref(false)
-useHead({ bodyAttrs: { class: 'luma-home-body' } })
 useSeoMeta({ title: 'Inicio | LUMA', description: 'Prendas seleccionadas para sentirte bien, a tu manera.' })
+
+let revealObserver: IntersectionObserver | undefined
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+
+  const revealItems = [...document.querySelectorAll<HTMLElement>('.home-category-grid > *, .home-product-grid > *')]
+  if (!revealItems.length) return
+
+  revealItems.forEach((item, index) => {
+    item.classList.add('motion-reveal')
+    item.style.setProperty('--reveal-delay', `${index % 4 * 60}ms`)
+  })
+
+  revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return
+      entry.target.classList.add('is-revealed')
+      observer.unobserve(entry.target)
+    })
+  }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' })
+
+  revealItems.forEach(item => revealObserver?.observe(item))
+})
+onBeforeUnmount(() => revealObserver?.disconnect())
 </script>
 
 <template>

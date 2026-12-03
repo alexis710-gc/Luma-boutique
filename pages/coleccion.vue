@@ -12,7 +12,7 @@ useSeoMeta({ title: 'Colección | LUMA', description: 'Explora la colección com
 </script>
 
 <template>
-  <main class="min-h-[70vh] bg-[#f6f5ef] py-10 sm:py-14"><div class="page-wrap">
+  <main class="min-h-[70vh] bg-transparent py-10 sm:py-14"><div class="page-wrap">
     <div class="mb-8 border-b border-stone-200 pb-7 sm:mb-10 sm:pb-9"><p class="eyebrow">Descubre algo para ti</p><h1 class="mt-2 font-display text-4xl sm:text-5xl">La colección</h1><p class="mt-3 max-w-lg text-sm leading-6 text-boutique-muted">Mira con calma. Filtra por categoría y encuentra esa prenda que ya te imaginas usando.</p></div>
     <p v-if="categoriesError || error" class="mb-6 rounded border border-red-100 bg-red-50 p-4 text-sm text-red-800">No pudimos cargar la colección. Revisa tu conexión e inténtalo de nuevo.</p>
     <div v-if="categoriesPending" class="mb-5 h-10 animate-pulse rounded bg-boutique-sand md:hidden"></div><div v-else-if="categories?.length" class="mb-6 md:hidden"><CategoryFilter :categories="categories" v-model="selected" /></div>
