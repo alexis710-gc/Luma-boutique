@@ -84,7 +84,7 @@ create table public.whatsapp_clicks (
 -- ---------- Configuración de la tienda (una sola fila) ----------
 create table public.site_settings (
   id                int primary key default 1 check (id = 1),
-  store_name        text not null default 'Mi Tienda',
+  store_name        text not null default 'LUMA',
   whatsapp_number   text not null default '503XXXXXXXX',  -- con código de país, sin + ni espacios
   message_template  text not null default 'Hola, me interesa este producto:',
   updated_at        timestamptz not null default now()

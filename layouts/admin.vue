@@ -10,7 +10,7 @@ const logout = async () => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#f8f6f3] text-boutique-ink md:grid md:grid-cols-[250px_minmax(0,1fr)]">
+  <div class="min-h-screen bg-[#f5f4ed] text-boutique-ink md:grid md:grid-cols-[250px_minmax(0,1fr)]">
     <aside class="border-b border-stone-200 bg-white p-5 md:min-h-screen md:border-b-0 md:border-r md:p-6">
       <NuxtLink to="/admin" class="block font-display text-2xl">Panel de tienda</NuxtLink><p class="mt-1 text-[10px] uppercase tracking-[.18em] text-boutique-muted">Administración</p>
       <nav class="mt-7 flex gap-2 overflow-x-auto md:flex-col" aria-label="Navegación de administración">

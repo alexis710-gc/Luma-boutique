@@ -2,7 +2,7 @@ import type { Config } from 'tailwindcss'
 
 export default <Partial<Config>>{
   theme: { extend: {
-    colors: { boutique: { ink: '#302b2a', rose: '#bd8c87', blush: '#f6efed', sand: '#f7f5f2', muted: '#817a77' } },
-    fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'], display: ['Georgia', 'serif'] },
+    colors: { boutique: { ink: '#364A3A', sage: '#789078', 'sage-dark': '#566B57', rose: '#E8B8C8', 'rose-deep': '#A15D75', blush: '#F5E5EB', sand: '#F1EFE6', pearl: '#FFFEFA', muted: '#6F766E' } },
+    fontFamily: { sans: ['DM Sans', 'Avenir Next', 'Avenir', 'ui-sans-serif', 'system-ui'], display: ['Cormorant Garamond', 'Bodoni 72', 'Didot', 'Georgia', 'serif'] },
   } },
 }

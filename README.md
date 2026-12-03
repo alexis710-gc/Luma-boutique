@@ -45,7 +45,9 @@ Abre la URL local indicada por Nuxt (normalmente `http://localhost:3000`). Para 
 
 ## Notas de configuración
 
-- El encabezado lee el nombre de la fila `site_settings`. Si falta, se muestra `Mi Tienda`; se puede cambiar el valor temporal en `runtimeConfig.public.storeName` de `nuxt.config.ts`.
+- El encabezado y el pie de página muestran la marca LUMA. Puedes actualizar el nombre de marca y los datos de contacto desde **Admin → Ajustes**.
+- La identidad visual usa verde salvia y rosa tomados del logotipo, con marfil y salvia oscura como fondos y texto. Los colores se configuran en `tailwind.config.ts`.
+- El encabezado usa una marca tipográfica; la portada usa una composición de color sin imagen de logo. La tipografía combina Cormorant Garamond para titulares y DM Sans para lectura.
 - Los precios se presentan en dólares de EE. UU. con formato regional de El Salvador.
 - Las páginas públicas usan `swr: 60`. El carrito no se renderiza en servidor para evitar leer `localStorage` durante SSR.
 - El carrito queda en el navegador. Antes de enviar, la app consulta de nuevo los productos, actualiza precios y quita productos que estén agotados o inactivos. El pedido largo primero omite los enlaces por producto; si aun así supera el límite aproximado de WhatsApp, solicita dividirlo.
