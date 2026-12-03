@@ -1,0 +1,2 @@
+<script setup lang="ts">definePageMeta({ layout: 'admin', middleware: 'admin' }); useSeoMeta({ title: 'Nueva prenda | Panel de tienda' }); const done = (id: string) => navigateTo(`/admin/productos/${id}`)</script>
+<template><section><NuxtLink to="/admin/productos" class="text-xs text-boutique-muted">← Productos</NuxtLink><div class="my-6"><p class="eyebrow">Nueva publicación</p><h1 class="mt-2 font-display text-3xl">Agregar una prenda</h1></div><ProductForm @saved="done" /></section></template>

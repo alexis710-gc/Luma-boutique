@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-boutique-ink antialiased; font-family: ui-sans-serif, system-ui, sans-serif; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.page-wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+
+.nav-link { @apply relative py-2 text-boutique-muted transition; }
+.nav-link:hover { @apply text-boutique-ink; }
+.nav-link::after { content: ''; @apply absolute bottom-0 left-0 h-px w-0 bg-boutique-rose transition-all duration-300; }
+.nav-link:hover::after { @apply w-full; }
+.nav-tab { @apply rounded-full px-3 py-2 text-[12px] text-boutique-muted transition; }
+.nav-tab:hover { @apply text-boutique-ink; }
+.nav-tab-active { @apply bg-white text-boutique-ink shadow-sm; }
+.mobile-menu-link { @apply flex items-center justify-between border-b border-stone-100 py-4 font-display text-xl transition; }
+.mobile-menu-link:hover { @apply pl-1 text-boutique-rose; }
+.editorial-hero { @apply relative grid overflow-hidden bg-[#f5efeb]; min-height: 570px; }
+.hero-art { @apply relative grid min-h-[300px] place-items-center overflow-hidden bg-[#e8dbd5]; }
+.hero-art-orbit { @apply absolute h-[85%] w-[68%] rounded-[48%_52%_44%_56%] border border-white/70; transform: rotate(-17deg); }
+.hero-art-inner { @apply absolute h-[58%] w-[46%] rounded-[48%_52%_40%_60%] bg-[#d7bdb5]/55; transform: rotate(17deg); }
+.hero-art-note { @apply absolute bottom-4 left-4 flex items-center gap-2 bg-white/90 px-3 py-2 text-[9px] uppercase tracking-[.15em] text-boutique-ink backdrop-blur sm:bottom-6 sm:left-6; }
+.hero-index { @apply absolute bottom-5 left-6 items-center gap-2 text-[9px] tracking-[.15em] text-boutique-muted; display: none; }
+.hero-index span { @apply h-px w-8 bg-boutique-rose; }
+.eyebrow { @apply text-[10px] uppercase tracking-[.22em] text-boutique-rose sm:text-[11px]; }
+.button-dark { @apply rounded-full bg-boutique-ink px-5 py-3 text-xs tracking-wide text-white transition hover:bg-boutique-rose sm:px-6 sm:py-3.5 sm:text-sm; }
+.section-heading { @apply flex items-end justify-between gap-4; }
+.category-chips { @apply flex gap-2 overflow-x-auto pb-2; scrollbar-width: none; }
+.category-chips::-webkit-scrollbar { display: none; }
+.category-chip { @apply shrink-0 rounded-full border border-stone-200 bg-white px-4 py-2 text-xs text-boutique-muted transition; }
+.category-chip:hover { @apply border-boutique-rose text-boutique-ink; }
+.category-chip-active { @apply border-boutique-ink bg-boutique-ink text-white; }
+.category-chip-active:hover { @apply border-boutique-ink text-white; }
+.category-side-link { @apply flex w-full items-center justify-between border-b border-stone-100 py-3 text-left text-sm text-boutique-muted transition; }
+.category-side-link:hover { @apply pl-1 text-boutique-ink; }
+.category-side-active { @apply font-medium text-boutique-ink; }
+.category-tile { @apply flex min-h-[145px] flex-col items-start justify-end border border-stone-200 p-4 transition duration-300 sm:min-h-[190px] sm:p-6; }
+.category-tile:hover { @apply -translate-y-1 border-boutique-rose; }
+.category-tile-1 { @apply bg-[#f5efeb]; }
+.category-tile-2 { @apply bg-[#f8f5f0]; }
+.category-tile-3 { @apply bg-[#f1f0ed]; }
+.category-tile-4 { @apply bg-[#f5eeee]; }
+.filter-field { @apply flex flex-col gap-2 text-xs text-boutique-muted; }
+.filter-field select, .filter-field input, .filter-field textarea { @apply min-w-0 rounded border border-stone-200 bg-[#fffdfb] px-3 py-2.5 text-sm text-boutique-ink outline-none transition focus:border-boutique-rose; }
+.filter-field select { @apply w-full; }
+.filter-field input { @apply w-full; }
+.admin-nav-link { @apply whitespace-nowrap rounded px-3 py-2 text-sm text-boutique-muted transition; }
+.admin-nav-link:hover { @apply bg-boutique-sand text-boutique-ink; }
+.admin-nav-active { @apply bg-boutique-blush text-boutique-ink; }
+.admin-card { @apply rounded border border-stone-200 bg-white p-4 sm:p-5; }
+.toast-enter-active, .toast-leave-active { transition: opacity .2s ease, transform .2s ease; }
+.toast-enter-from, .toast-leave-to { opacity: 0; transform: translate(-50%, 8px); }
+
+@media (max-width: 767px) {
+  .editorial-hero { min-height: 0; }
+}
+
+@media (min-width: 768px) {
+  .editorial-hero { grid-template-columns: 1.08fr .92fr; }
+  .hero-art { min-height: 570px; }
+  .hero-index { display: flex; }
+}

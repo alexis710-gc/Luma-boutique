@@ -1,0 +1,7 @@
+<script setup lang="ts">
+const { data: products, pending, error } = await useProducts().list()
+const favorites = computed(() => (products.value || []).filter(product => product.is_featured))
+useSeoMeta({ title: 'Favoritos | Mi Tienda', description: 'Prendas favoritas de nuestra selección.' })
+</script>
+
+<template><main class="page-wrap min-h-[70vh] py-10 sm:py-14"><div class="mb-8 border-b border-stone-200 pb-7 sm:mb-10 sm:pb-9"><p class="eyebrow">Una selección especial</p><h1 class="mt-2 font-display text-4xl sm:text-5xl">Favoritos</h1><p class="mt-3 max-w-lg text-sm leading-6 text-boutique-muted">Esas prendas que vuelven a llamar la atención, una y otra vez.</p></div><p v-if="error" class="mb-6 rounded border border-red-100 bg-red-50 p-4 text-sm text-red-800">No pudimos cargar tus favoritos. Revisa tu conexión e inténtalo de nuevo.</p><div v-if="pending" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"><div v-for="n in 4" :key="n" class="aspect-[4/5] animate-pulse bg-boutique-sand"></div></div><ProductGrid v-else-if="favorites.length" :products="favorites" /><div v-else class="rounded bg-[#fcfaf8] px-6 py-14 text-center"><p class="font-display text-2xl">Estamos preparando esta selección</p><p class="mt-2 text-sm text-boutique-muted">Mientras tanto, puedes descubrir todas las prendas.</p><NuxtLink to="/coleccion" class="mt-5 inline-block rounded-full bg-boutique-ink px-6 py-3 text-xs text-white">Ver colección</NuxtLink></div></main></template>

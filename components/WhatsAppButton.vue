@@ -1,0 +1,2 @@
+<script setup lang="ts">import type { ProductWithRelations } from '~/types/database'; defineProps<{ product: ProductWithRelations; size: string; color?: string | null }>(); const { askProduct } = useWhatsApp()</script>
+<template><button type="button" class="w-full rounded-full border border-boutique-ink px-5 py-3 text-boutique-ink disabled:cursor-not-allowed disabled:opacity-40" :disabled="!product.is_available" @click="askProduct(product, size, color)">Pedir solo este por WhatsApp</button></template>

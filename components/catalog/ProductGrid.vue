@@ -1,0 +1,2 @@
+<script setup lang="ts">import type { ProductWithRelations } from '~/types/database'; defineProps<{ products: ProductWithRelations[] }>()</script>
+<template><div v-if="products.length" class="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4"><ProductCard v-for="product in products" :key="product.id" :product="product" /></div><p v-else class="rounded bg-boutique-sand px-6 py-12 text-center text-boutique-muted">Aún no hay productos para mostrar.</p></template>
